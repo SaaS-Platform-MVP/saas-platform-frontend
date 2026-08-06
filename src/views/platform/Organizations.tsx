@@ -77,9 +77,9 @@ export const PlatformOrganizations: React.FC = () => {
                   <td className="px-6 py-4 font-medium text-slate-200">{org.name}</td>
                   <td className="px-6 py-4">
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      org.status === 'Active' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'
+                      org.status === true ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'
                     }`}>
-                      {org.status}
+                      {org.status ? 'Active' : 'Inactive'}
                     </span>
                   </td>
                   <td className="px-6 py-4">{new Date(org.created_at).toLocaleDateString()}</td>

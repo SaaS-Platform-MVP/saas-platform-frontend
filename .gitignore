@@ -36,3 +36,6 @@ Thumbs.db
 # Test Reports
 playwright-report/
 test-results/
+
+# Sonar
+.sonar/

@@ -8,6 +8,7 @@ interface AuditLog {
   metadata: any;
   actor_id: number;
   created_at: string;
+  actor_email?: string;
 }
 
 export const AdminAuditLogs: React.FC = () => {
@@ -89,7 +90,7 @@ export const AdminAuditLogs: React.FC = () => {
                       </span>
                     </div>
                     <div className="text-sm text-slate-400 mt-1">
-                      Actor ID: {log.actor_id}
+                      Email: {log.actor_email ?? "Unknown User"}
                       {log.metadata && Object.keys(log.metadata).length > 0 && (
                         <span className="ml-2">
                           • {JSON.stringify(log.metadata)}

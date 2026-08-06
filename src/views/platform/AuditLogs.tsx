@@ -43,8 +43,8 @@ export const PlatformAuditLogs: React.FC = () => {
             <thead className="bg-slate-900/80 text-slate-300 uppercase font-semibold border-b border-slate-800">
               <tr>
                 <th className="px-6 py-4">Action</th>
-                <th className="px-6 py-4">Actor ID</th>
-                <th className="px-6 py-4">Organization ID</th>
+                <th className="px-6 py-4">Email</th>
+                <th className="px-6 py-4">Organization</th>
                 <th className="px-6 py-4">Metadata</th>
                 <th className="px-6 py-4">Created At</th>
               </tr>
@@ -53,8 +53,8 @@ export const PlatformAuditLogs: React.FC = () => {
               {logs.map(log => (
                 <tr key={log.id} className="hover:bg-slate-800/30 transition-colors">
                   <td className="px-6 py-4 font-medium text-slate-200">{log.action}</td>
-                  <td className="px-6 py-4">{log.actor_id}</td>
-                  <td className="px-6 py-4">{log.organization_id}</td>
+                  <td className="px-6 py-4">{log.actor_email ?? "Unknown User"}</td>
+                  <td className="px-6 py-4">{log.organization_name ?? "Platform"}</td>
                   <td className="px-6 py-4">
                     <pre className="text-xs bg-slate-900/50 p-2 rounded overflow-x-auto">
                       {typeof log.metadata === 'string' ? log.metadata : JSON.stringify(log.metadata, null, 2)}

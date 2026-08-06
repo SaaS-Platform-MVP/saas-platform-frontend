@@ -20,19 +20,37 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}) {
   const normalizedEndpoint = endpoint.startsWith('/api') ? endpoint : `/api${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
   const response = await fetch(`${API_URL}${normalizedEndpoint}`, config);
 
+  // Handle empty responses (like 204 No Content)
+  const text = await response.text();
+
   if (response.status === 401) {
     if (!endpoint.includes('/auth/me')) {
       window.location.href = '/login';
     }
-    throw new ApiError(401, 'Unauthorized');
+    
+    let message = text || 'Unauthorized';
+    try {
+      const json = JSON.parse(text);
+      message = json?.error?.message ?? json?.message ?? message;
+    } catch {
+      // Not JSON, keep default message
+    }
+    
+    throw new ApiError(401, message);
   }
 
   if (!response.ok) {
-    throw new ApiError(response.status, await response.text());
+    let message = text;
+    try {
+      const json = JSON.parse(text);
+      message = json?.error?.message ?? json?.message ?? message;
+    } catch {
+      // Not JSON, keep default message
+    }
+    
+    throw new ApiError(response.status, message);
   }
 
-  // Handle empty responses (like 204 No Content)
-  const text = await response.text();
   return text ? JSON.parse(text) : null;
 }
 
